@@ -20,7 +20,7 @@ DROP TABLE IF EXISTS `user`;
 CREATE TABLE `user` (
     `id`          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '用户ID',
     `username`    VARCHAR(50)  NOT NULL COMMENT '登录用户名',
-    `password`    VARCHAR(100) NOT NULL COMMENT '密码（BCrypt加密）',
+    `password`    VARCHAR(100) NOT NULL COMMENT '密码（明文存储）',
     `nickname`    VARCHAR(50)  NOT NULL COMMENT '昵称',
     `avatar`      VARCHAR(255) DEFAULT NULL COMMENT '头像URL',
     `status`      TINYINT      NOT NULL DEFAULT 0 COMMENT '状态：0正常 1禁用',
@@ -137,11 +137,11 @@ CREATE TABLE `file_info` (
 -- ============================================================
 -- 初始化测试数据（可选）
 -- ============================================================
--- 插入测试用户（密码为 123456 的 BCrypt 加密）
+-- 插入测试用户（密码为 123456）
 INSERT INTO `user` (`username`, `password`, `nickname`) VALUES
-('admin', '$2a$10$N.ZOn9G6/YLFixAOPMg/h.z7pCu6v2XyFDtC4q.jeeGm/TEZyj3C6', '管理员'),
-('user1', '$2a$10$N.ZOn9G6/YLFixAOPMg/h.z7pCu6v2XyFDtC4q.jeeGm/TEZyj3C6', '用户一'),
-('user2', '$2a$10$N.ZOn9G6/YLFixAOPMg/h.z7pCu6v2XyFDtC4q.jeeGm/TEZyj3C6', '用户二');
+('admin', '123456', '管理员'),
+('user1', '123456', '用户一'),
+('user2', '123456', '用户二');
 
 -- 创建测试群聊房间
 INSERT INTO `chat_room` (`room_name`, `creator_id`, `room_type`, `max_members`) VALUES

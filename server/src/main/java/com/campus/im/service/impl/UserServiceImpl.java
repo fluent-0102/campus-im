@@ -4,7 +4,6 @@ import com.campus.im.entity.User;
 import com.campus.im.mapper.UserMapper;
 import com.campus.im.netty.OnlineManager;
 import com.campus.im.service.UserService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -14,7 +13,7 @@ import java.util.List;
  * 用户服务实现类
  * <p>
  * 实现用户注册、登录、信息查询等业务逻辑。
- * 密码使用 BCrypt 加密存储。
+ * 密码明文存储（课设简化版）。
  * </p>
  * <p>
  * 负责人：岳涛
@@ -30,9 +29,6 @@ public class UserServiceImpl implements UserService {
     private UserMapper userMapper;
 
     @Resource
-    private BCryptPasswordEncoder passwordEncoder;
-
-    @Resource
     private OnlineManager onlineManager;
 
     @Override
@@ -46,7 +42,7 @@ public class UserServiceImpl implements UserService {
         // 创建用户
         User user = new User();
         user.setUsername(username);
-        user.setPassword(passwordEncoder.encode(password));
+        user.setPassword(password);
         user.setNickname(nickname);
         user.setStatus(0);
 
@@ -63,7 +59,7 @@ public class UserServiceImpl implements UserService {
         if (user.getStatus() == 1) {
             throw new RuntimeException("账号已被禁用");
         }
-        if (!passwordEncoder.matches(password, user.getPassword())) {
+        if (!password.equals(user.getPassword())) {
             throw new RuntimeException("密码错误");
         }
         // 清除密码后返回

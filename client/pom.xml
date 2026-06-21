@@ -72,7 +72,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.campus.im.ClientApplication</mainClass>
+                    <mainClass>com.campus.im.client.ClientApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
