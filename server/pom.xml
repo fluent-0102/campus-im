@@ -14,7 +14,7 @@
 
     <artifactId>campus-im-server</artifactId>
     <name>campus-im-server</name>
-    <description>服务器端模块：Netty通信 + Spring Boot业务 + 文件传输 + RabbitMQ离线消息</description>
+    <description>服务器端模块：Netty通信 + Spring Boot业务 + 文件传输 + 数据库离线消息</description>
 
     <dependencies>
         <!-- 公共模块 -->
@@ -39,12 +39,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
-        </dependency>
-
-        <!-- Spring Boot AMQP (RabbitMQ) -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-amqp</artifactId>
         </dependency>
 
         <!-- MyBatis Spring Boot Starter -->
