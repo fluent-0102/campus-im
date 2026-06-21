@@ -298,6 +298,7 @@ public class MainController implements Initializable, com.campus.im.client.netwo
         String msgId = UUID.randomUUID().toString().replace("-", "");
         ChatMessage msg = ChatMessage.sent(msgId, currentChatType, currentChatTargetId, content, System.currentTimeMillis());
         addChatMessage(msg);
+        refreshChatArea();
 
         // 发送消息
         if ("private".equals(currentChatType)) {
