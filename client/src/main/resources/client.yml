@@ -1,0 +1,25 @@
+# 客户端配置文件
+# 负责人：李懿澔
+
+# 默认服务器地址（局域网部署时修改为服务器IP）
+server:
+  ws-url: ws://127.0.0.1:8080/ws/chat
+  http-url: http://127.0.0.1:8081
+
+# WebSocket 客户端配置
+websocket:
+  # 连接超时（毫秒）
+  connect-timeout: 5000
+  # 心跳间隔（秒）
+  heartbeat-interval: 30
+  # 最大重连次数
+  max-retry: 3
+  # 重连间隔（秒）
+  retry-interval: 3
+
+# 文件传输配置
+file:
+  # 默认下载目录
+  download-dir: ./downloads
+  # 分块大小（字节）
+  chunk-size: 1048576

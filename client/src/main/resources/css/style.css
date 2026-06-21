@@ -1,0 +1,33 @@
+/* 校园即时通信系统 - 客户端样式表 */
+/* 负责人：吕昊燃 */
+
+.root {
+    -fx-font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-opacity: 0.85;
+}
+
+.list-cell {
+    -fx-padding: 5 10;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.text-area {
+    -fx-background-color: #fafafa;
+}
+
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 3;
+}

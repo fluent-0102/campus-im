@@ -1,0 +1,57 @@
+# ===== Java / Maven =====
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===== IDE: IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.jvmc/
+
+# ===== IDE: Eclipse =====
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+
+# ===== IDE: VS Code =====
+.vscode/
+.history/
+
+# ===== Maven 依赖 =====
+dependency-reduced-pom.xml
+.mvn/
+mvnw
+mvnw.cmd
+
+# ===== 日志文件 =====
+logs/
+*.log
+
+# ===== 文件存储目录（运行时生成） =====
+file-storage/
+downloads/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 编译输出 =====
+build/
+dist/
+
+# ===== 临时文件 =====
+*.tmp
+*.bak
+*.swp
+*~
